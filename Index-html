@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ถึงหลินหลิน 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Arial',sans-serif;
+    background:linear-gradient(to bottom,#0b1026,#24143d,#3b1f52);
+    position:relative;
+}
+
+/* ดาว */
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.3;}
+    to{opacity:1;}
+}
+
+/* กล่องข้อความ */
+.card{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,182,193,.4);
+    z-index:10;
+}
+
+h1{
+    color:#ffd8ea;
+    margin-bottom:20px;
+    text-shadow:0 0 15px #ff9acb;
+}
+
+#message{
+    color:#fff5fb;
+    line-height:1.8;
+    font-size:1.15rem;
+    white-space:pre-line;
+}
+
+/* หัวใจลอย */
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(110vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 ถึงหลินหลิน 💖</h1>
+    <div id="message"></div>
+</div>
+
+<script>
+
+// ดาวเต็มฟ้า
+for(let i=0;i<80;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    star.style.animationDuration=(1+Math.random()*3)+"s";
+    document.body.appendChild(star);
+}
+
+// หัวใจลอย
+for(let i=0;i<30;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML=["💖","💕","🌸","💗"][Math.floor(Math.random()*4)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(8+Math.random()*8)+"s";
+    heart.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(heart);
+}
+
+// พิมพ์ข้อความทีละตัว
+const text = `รักหลินหลินที่สุดในโลกเลยนะ 💖
+
+ขอบคุณที่อยู่ข้างๆ เค้ามาตลอดนะ
+ไม่ว่าจะเจอเรื่องดีหรือเรื่องแย่
+เค้าก็อยากมีหลินหลินอยู่ในทุกช่วงเวลาของชีวิตเลย
+
+อยู่กับเค้าไปนานๆ นะคนเก่ง 🥺💕
+
+ถึงบางครั้งเราจะมีปัญหากัน
+งอนกัน หรือไม่เข้าใจกันบ้าง
+
+แต่เค้าเชื่อว่า...
+เราจะค่อยๆ จับมือกันผ่านมันไปได้ทุกเรื่อง 🤍
+
+เค้าจะพยายามเป็นคนที่ดีขึ้นในทุกๆ วัน
+เพื่อหลินหลิน และเพื่อความสัมพันธ์ของเรา 💗
+
+รักหลินหลินมากๆ เลยนะ
+มากที่สุดในโลกกก 🌸✨
+
+อยู่ด้วยกันนานๆ นะคนดี 🌙💕`;
+
+let i = 0;
+const speed = 50;
+const msg = document.getElementById("message");
+
+function typeWriter(){
+    if(i < text.length){
+        msg.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>
